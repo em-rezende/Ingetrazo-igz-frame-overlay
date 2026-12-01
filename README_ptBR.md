@@ -87,11 +87,12 @@ igz_frame_overlay/
 
 ## Instalação e Configuração
 
-1. Copie ou vincule a pasta `igz_frame_overlay` para o diretório de plugins do usuário do IngeTrazo:
+1. Copie ou vincule a pasta `igz_frame_overlay` para o diretório de plugins do usuário do IngeTrazo
+   (**Extensões ▸ Abrir pasta de plugins** cria e abre essa pasta para você):
 
    * **Windows:** `%APPDATA%\ingetrazo\plugins\igz_frame_overlay`
 
-   * **Linux / macOS:** `~/.config/ingetrazo/plugins/igz_frame_overlay` (ou o diretório de plugins do seu IngeTrazo)
+   * **Linux / macOS:** `~/.local/share/ingetrazo/plugins/igz_frame_overlay` (respeitando `$XDG_DATA_HOME`, quando definido)
 
 2. Verifique se todos os arquivos permanecem nas respectivas subpastas (`core/`, `i18n/`, `tools/`, `icons/`).
 

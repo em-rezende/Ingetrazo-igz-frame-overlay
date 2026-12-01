@@ -72,9 +72,11 @@ igz_frame_overlay/
 
 ## Installation & Setup
 
-1. Copy or link the `igz_frame_overlay` folder into IngeTrazo's user plugins directory:
+1. Copy or link the `igz_frame_overlay` folder into IngeTrazo's user plugins directory
+   (**Extensions ▸ Open plugins folder** creates and opens it for you):
    - **Windows:** `%APPDATA%\ingetrazo\plugins\igz_frame_overlay`
-   - **Linux / macOS:** `~/.config/ingetrazo/plugins/igz_frame_overlay` (or your IngeTrazo plugins directory)
+   - **Linux / macOS:** `~/.local/share/ingetrazo/plugins/igz_frame_overlay`
+     (honouring `$XDG_DATA_HOME` when it is set)
 2. Ensure all files remain in their respective folders (`core/`, `i18n/`, `tools/`, `icons/`).
 3. Start or restart **IngeTrazo**. The plugin registers its dock panel, menu actions, and toolbar automatically.
 
