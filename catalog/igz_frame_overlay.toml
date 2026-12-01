@@ -1,0 +1,35 @@
+# Entry for the IngeTrazo community catalog — copy this file to
+# `extensions/igz_frame_overlay.toml` in
+# https://github.com/ingelibre/ingetrazo-extensions (and the screenshot to
+# `screenshots/`). After every release run `python build_zip.py` and update
+# `version`, `download` and `sha256` here.
+
+id = "igz_frame_overlay"
+version = "1.0.0"
+author = "Ezequiel M. Rezende"
+author_url = "https://github.com/em-rezende"
+
+license = "GPL-3.0-or-later"
+repository = "https://github.com/em-rezende/Ingetrazo-igz-frame-overlay"
+
+download = "https://github.com/em-rezende/Ingetrazo-igz-frame-overlay/releases/download/v1.0.0/igz_frame_overlay-v1.0.0.zip"
+sha256 = "d1015896097b927a68622af2537c9937ee56e832899530497600451c9a06653c"
+
+ingetrazo = "0.6.3.2"
+tags = ["drawing", "import-export", "rendering", "productivity"]
+screenshot = "igz_frame_overlay.png"
+
+[name]
+es = "Frame Overlay · Encuadre y exportación"
+en = "Frame Overlay · Framing and export"
+pt = "Frame Overlay · Enquadramento e exportação"
+
+[summary]
+es = "Guías de proporción y resolución en vivo sobre el visor, escenas guardadas por modelo con recuperación de cámara y exportación limpia de recortes en PNG o JPG."
+en = "Live aspect-ratio and resolution guides over the viewport, per-model saved scenes with camera recall, and clean PNG or JPG crop export without overlays."
+pt = "Guias de proporção e resolução ao vivo sobre a viewport, cenas salvas por modelo com retorno da câmera e exportação limpa de recortes em PNG ou JPG."
+
+[description]
+es = "Frame Overlay dibuja un marco de proporción ajustable sobre el visor de IngeTrazo: preajustes de resolución de HD a 8K, ultrapanorámica, cine, emisión, impresión y redes sociales, dimensiones personalizadas, modos ajustar / rellenar / escala, opacidad de la máscara, color del borde, guías de tercios e indicador de resolución en pantalla. El encuadre y el estado de la cámara se guardan como escenas con nombre por modelo y se recuperan con un clic, y se pueden sincronizar los nombres de las escenas nativas. Exportar recorte escribe la zona encuadrada en PNG o JPG, con opción de redimensionar a los píxeles exactos, ocultando el overlay y otros widgets del visor (como NavCube) para que la imagen salga limpia. Los iconos siguen el tema claro u oscuro y el panel está traducido al inglés, portugués, español, italiano, francés, alemán y chino."
+en = "Frame Overlay draws an adjustable aspect-ratio frame over the IngeTrazo viewport: resolution presets from HD to 8K, ultrawide, cinema, broadcast, print and social formats, custom dimensions, fit / fill / scale modes, mask opacity, border colour, rule-of-thirds guides and an on-screen resolution badge. Framing and camera state are saved as named scenes per model and recalled with one click, and the model's native scene names can be synced. Export crop writes the framed region as PNG or JPG, optionally resized to the exact pixel dimensions, hiding the overlay and other viewport widgets (such as NavCube) so the image comes out clean. Icons follow the light or dark theme and the panel is translated into English, Portuguese, Spanish, Italian, French, German and Chinese."
+pt = "O Frame Overlay desenha um quadro de proporção ajustável sobre a viewport do IngeTrazo: predefinições de resolução de HD a 8K, ultrawide, cinema, broadcast, impressão e redes sociais, dimensões personalizadas, modos ajustar / preencher / escala, opacidade da máscara, cor da borda, guias dos terços e indicador de resolução na tela. O enquadramento e o estado da câmera são salvos como cenas nomeadas por modelo e recuperados com um clique, e os nomes das cenas nativas podem ser sincronizados. Exportar recorte grava a área enquadrada em PNG ou JPG, com opção de redimensionar para os pixels exatos, ocultando o overlay e outros widgets da viewport (como o NavCube) para a imagem sair limpa. Os ícones seguem o tema claro ou escuro e o painel está traduzido para inglês, português, espanhol, italiano, francês, alemão e chinês."
