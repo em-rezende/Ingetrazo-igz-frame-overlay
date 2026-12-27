@@ -1,8 +1,8 @@
 # IngeTrazo Frame Overlay
 
 - **Autor:** Ezequiel M. Rezende
-- **Data:** 2026-11-27
-- **Versão:** 1.0.0
+- **Data:** 2026-12-26
+- **Versão:** 1.1.0
 - **Licença:** [GPL-3.0-or-later](https://www.gnu.org/licenses/gpl-3.0.html)
   (a mesma do IngeTrazo — veja [LICENSE](https://github.com/ingelibre/ingetrazo/blob/main/LICENSE))
 
@@ -20,7 +20,7 @@ O **Frame Overlay** é um plugin de extensão para o **IngeTrazo** que exibe gui
 
 * **Exportação Recortada Limpa:** Exporta recortes da área enquadrada em PNG ou JPG, permite redimensionar a saída para as dimensões exatas em pixels, valida limites seguros de resolução/pixels, suprime o Frame Overlay durante a captura e oculta temporariamente widgets filhos visíveis (como o `NavCubeOverlay`) para manter as imagens exportadas limpas.
 
-* **Ícones Adaptáveis ao Tema e Localização:** Resolve automaticamente ícones SVG claros e escuros e conta com traduções para `en`, `pt-BR`, `es`, `it`, `fr`, `de` e `zh`.
+* **Ícones Adaptáveis ao Tema e Localização:** Cada ação usa um único SVG cujas linhas seguem a **Cor da linha dos ícones** (`Icon line colour`) / o tema Claro-Escuro do IngeTrazo (`views.theme.icon_ink()`) e cujas áreas preenchidas seguem a **Cor de destaque** (`Accent colour` via `views.theme.accent_color()`) — não existem mais variantes `_light`. Os ícones são desenhados no tamanho oficial da barra de ferramentas do IngeTrazo (`views.icons.toolbar_icon_px()`: **Small 20 px** (padrão), **Normal 24 px**, **Large 32 px**, **Extra large 40 px**), nítidos na razão de pixels da tela, e são redesenhados quando a preferência ou o tema mudam. Traduções para `en`, `pt-BR`, `es`, `it`, `fr`, `de` e `zh`.
 
 ## Estrutura de Diretórios
 
@@ -52,18 +52,15 @@ igz_frame_overlay/
 │
 └───icons
    ├─── export_crop.svg
-   ├─── export_crop_light.svg
    ├─── panel.svg
-   ├─── panel_light.svg
-   ├─── toggle_overlay.svg
-   └─── toggle_overlay_light.svg
+   └─── toggle_overlay.svg
 ```
 
 ## Visão Geral dos Módulos
 
-* **`__init__.py`:** Ponto de entrada do plugin (`setup(app)`), carregador dinâmico de subpacotes, registro do painel acoplável, itens de menu, criação da barra de ferramentas (`Show Panel`, `Toggle Overlay`, `Export Crop`) e persistência de posição e visibilidade da barra.
+* **`__init__.py`:** Ponto de entrada do plugin (`setup(app)`), carregador dinâmico de subpacotes, registro do painel acoplável, itens de menu, criação da barra de ferramentas (`Show Panel`, `Toggle Overlay`, `Export Crop`) com o tamanho de ícone do host e controle de posição/visibilidade da barra.
 
-* **`core/__init__.py`:** Lista compartilhada `DEFAULT_PRESETS`, busca de traduções (`tr()`) e carregamento de ícones adaptável ao tema (`load_icon()`).
+* **`core/__init__.py`:** Lista compartilhada `DEFAULT_PRESETS`, busca de traduções (`tr()`), carregamento de ícones adaptável ao tema (`load_icon()` + `_SvgThemeEngine`) e os utilitários de tamanho de ícone do host (`toolbar_icon_size()`, `apply_icon_size()`).
 
 * **`core/limits.py`:** Validação de dimensões e quantidade total de pixels (`MIN_WIDTH`, `MIN_HEIGHT`, `MAX_WIDTH`, `MAX_HEIGHT`, `MAX_PIXELS`).
 
@@ -83,7 +80,7 @@ igz_frame_overlay/
 
 * **`i18n/*.json`:** Dicionários de tradução indexados pelas strings originais em inglês.
 
-* **`icons/*.svg`:** Ícones SVG padrão e variantes `_light` para painel, alternância de overlay e exportação de recorte.
+* **`icons/*.svg`:** Um SVG adaptável ao tema por ação (painel, alternância do overlay e exportação de recorte), usando `currentColor` nas linhas e `__ACCENT__` nas áreas preenchidas (cada ícone mantém o seu próprio `fill-opacity`); as duas cores são substituídas no momento do desenho a partir de `views.theme`.
 
 ## Instalação e Configuração
 
@@ -137,7 +134,7 @@ igz_frame_overlay/
 
 ### Configurações Persistidas (`QSettings`)
 
-* **Estado da barra de ferramentas:** `plugins/igz_frame_overlay/toolbar_pos` e `plugins/igz_frame_overlay/toolbar_visible`.
+* **Estado da barra de ferramentas:** `plugins/igz_frame_overlay/toolbar_pos`, `plugins/igz_frame_overlay/toolbar_visible` e `plugins/igz_frame_overlay/toolbar_placed`. Ao carregar, o plugin limpa a área salva, recoloca a barra no topo e reempacota as barras, porque o IngeTrazo às vezes reposiciona toolbars fora do retângulo da janela; mudanças de posição e visibilidade feitas durante a sessão continuam sendo salvas.
 
 * **Estado do painel:** Salvo em `plugins/igz_frame_overlay/panel/*` (dimensões, modo de encaixe, escala, máscara, marcadores, cor da borda, opção de redimensionamento na exportação e estado expandido/recolhido das seções).
 

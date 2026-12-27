@@ -8,7 +8,7 @@ import time
 
 import datetime as _dt
 
-from PySide6.QtCore import Qt, Signal, QSettings, QTimer, QSize
+from PySide6.QtCore import Qt, Signal, QSettings, QTimer
 from PySide6.QtGui import QAction, QColor
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QFormLayout, QLabel,
@@ -18,7 +18,12 @@ from PySide6.QtWidgets import (
     QColorDialog, QAbstractItemView, QToolBar
 )
 
-from _igz_frame_overlay_core import tr, load_icon, DEFAULT_PRESETS
+from _igz_frame_overlay_core import (
+    DEFAULT_PRESETS,
+    apply_icon_size,
+    load_icon,
+    tr,
+)
 from _igz_frame_overlay_core.overlay import OverlayConfig
 
 from _igz_frame_overlay_core.scenes_store import (
@@ -33,45 +38,27 @@ from _igz_frame_overlay_core.scenes_store import (
 _SETTINGS_PREFIX = "plugins/igz_frame_overlay/panel"
 
 from pathlib import Path
-from PySide6.QtGui import QIcon, QPalette
-from PySide6.QtWidgets import QApplication
-
-
-def _is_light_theme(widget=None) -> bool:
-    app = QApplication.instance()
-    pal = widget.palette() if widget is not None else (app.palette() if app is not None else None)
-    if pal is None:
-        return False
-    bg = pal.color(QPalette.Window)
-    return bg.lightness() > 128
+from PySide6.QtGui import QIcon
 
 
 def resolve_icon(icon_name: str, window=None, base_dir: Path | None = None) -> QIcon:
-    """Resolve <icon_name>_light or <icon_name> from icons folder or fallback."""
-    candidates: list[str] = []
-    suffix = "_light" if _is_light_theme(window) else ""
-    if suffix:
-        candidates.append(f"{icon_name}{suffix}")
-    candidates.append(icon_name)
+    """Ícone com tema dinâmico — delega para ``load_icon()``.
 
-    search_roots: list[Path] = []
-    if base_dir is not None:
-        search_roots.extend([base_dir / "icons", base_dir])
-    here = Path(__file__).resolve().parent
-    search_roots.extend([
-        here / "icons",
-        here.parent / "icons",
-        here.parent / "resources" / "icons",
-    ])
+    Só existe ``<icon_name>.svg``: as variantes ``_light`` foram removidas e o
+    tema (ink + accent) é aplicado no render pelo ``_SvgThemeEngine``. ``base_dir``
+    continua aceito para procurar o SVG fora da pasta ``icons`` do plugin.
+    """
+    icon = load_icon(icon_name, window)
+    if not icon.isNull() or base_dir is None:
+        return icon
 
-    for stem in candidates:
-        for root in search_roots:
-            for ext in (".svg", ".png"):
-                p = root / f"{stem}{ext}"
-                if p.is_file():
-                    icon = QIcon(str(p))
-                    if not icon.isNull():
-                        return icon
+    for root in (base_dir / "icons", base_dir):
+        for ext in (".svg", ".png"):
+            p = root / f"{icon_name}{ext}"
+            if p.is_file():
+                fallback = QIcon(str(p))
+                if not fallback.isNull():
+                    return fallback
 
     return QIcon()
 
@@ -95,7 +82,7 @@ def toggle_panel(panel, window=None):
         
 
 def setup_frame_overlay_toolbar(toolbar: QToolBar, window, on_panel, on_toggle, on_export, base_dir: Path | None = None):
-    toolbar.setIconSize(QSize(20, 20))
+    apply_icon_size(toolbar)
     toolbar.setToolButtonStyle(Qt.ToolButtonIconOnly)
 
     act_panel = QAction(resolve_icon("panel", window, base_dir), "Framing Panel", toolbar)

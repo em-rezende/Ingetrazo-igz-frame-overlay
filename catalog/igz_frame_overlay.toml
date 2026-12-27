@@ -5,15 +5,15 @@
 # `version`, `download` and `sha256` here.
 
 id = "igz_frame_overlay"
-version = "1.0.0"
+version = "1.1.0"
 author = "Ezequiel M. Rezende"
 author_url = "https://github.com/em-rezende"
 
 license = "GPL-3.0-or-later"
 repository = "https://github.com/em-rezende/Ingetrazo-igz-frame-overlay"
 
-download = "https://github.com/em-rezende/Ingetrazo-igz-frame-overlay/releases/download/v1.0.0/igz_frame_overlay-v1.0.0.zip"
-sha256 = "d1015896097b927a68622af2537c9937ee56e832899530497600451c9a06653c"
+download = "https://github.com/em-rezende/Ingetrazo-igz-frame-overlay/releases/download/v1.1.0/igz_frame_overlay-v1.1.0.zip"
+sha256 = "f7a35e7caac3afb4b840500020840968dac3848bc6f343f1b6af72b5ea8c1b2b"
 
 ingetrazo = "0.6.3.2"
 tags = ["drawing", "import-export", "rendering", "productivity"]

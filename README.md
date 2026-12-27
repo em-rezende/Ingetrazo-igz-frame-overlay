@@ -1,8 +1,8 @@
 # IngeTrazo Frame Overlay
 
 - **Author:** Ezequiel M. Rezende
-- **Date:** 2026-11-27
-- **Version:** 1.0.0
+- **Date:** 2026-12-26
+- **Version:** 1.1.0
 - **License:** [GPL-3.0-or-later](https://www.gnu.org/licenses/gpl-3.0.html)
   (same as IngeTrazo — see [LICENSE](https://github.com/ingelibre/ingetrazo/blob/main/LICENSE))
 
@@ -16,7 +16,7 @@
 - **Fit Modes & Presets:** Ships with built-in resolution presets (HD, Full HD, QHD/2K, 4K UHD, 8K UHD, 16:10, ultrawide, cinema, broadcast, print DPI, and social formats), custom dimensions, width/height swapping, and **Fit**, **Fill**, and **Scale** modes.
 - **Per-Model Saved Scenes:** Saves framing settings alongside camera/viewport state per model/document, supports one-click applying and deletion, and can sync native scene names from IngeTrazo.
 - **Clean Cropped Export:** Exports PNG or JPG crops of the framed region, optionally resizes output to exact pixel dimensions, enforces safe dimension/pixel limits, suppresses the Frame Overlay during capture, and temporarily hides visible child widget overlays (such as `NavCubeOverlay`) so exported frames stay clean.
-- **Theme-Aware Icons & Localization:** Resolves light and dark SVG icons automatically and includes translations for `en`, `pt-BR`, `es`, `it`, `fr`, `de`, and `zh`.
+- **Theme-Aware Icons & Localization:** Each action uses a single SVG whose stroke colour follows IngeTrazo's **Icon line colour** / Light-Dark theme (`views.theme.icon_ink()`) and whose filled areas follow **Accent colour** (`views.theme.accent_color()`) — no `_light` duplicates. Icons are drawn at IngeTrazo's toolbar size (`views.icons.toolbar_icon_px()`: **Small 20 px** (default), **Normal 24 px**, **Large 32 px**, **Extra large 40 px**), rendered crisp at the screen's device pixel ratio, and repaint when the preference or theme changes. Translations for `en`, `pt-BR`, `es`, `it`, `fr`, `de`, and `zh` are included.
 
 ## Directory Structure
 
@@ -48,17 +48,14 @@ igz_frame_overlay/
 │
 └───icons
    ├─── export_crop.svg
-   ├─── export_crop_light.svg
    ├─── panel.svg
-   ├─── panel_light.svg
-   ├─── toggle_overlay.svg
-   └─── toggle_overlay_light.svg
+   └─── toggle_overlay.svg
 ```
 
 ## Module Overview
 
-- **`__init__.py`:** Plugin entry point (`setup(app)`), dynamic subpackage loader, dock panel registration, menu items, toolbar creation (`Show Panel`, `Toggle Overlay`, `Export Crop`), and persisted toolbar position/visibility handling.
-- **`core/__init__.py`:** Shared `DEFAULT_PRESETS`, localization lookup (`tr()`), and theme-aware icon loading (`load_icon()`).
+- **`__init__.py`:** Plugin entry point (`setup(app)`), dynamic subpackage loader, dock panel registration, menu items, toolbar creation (`Show Panel`, `Toggle Overlay`, `Export Crop`) with the host icon size, and toolbar placement/visibility handling.
+- **`core/__init__.py`:** Shared `DEFAULT_PRESETS`, localization lookup (`tr()`), theme-aware icon loading (`load_icon()` + `_SvgThemeEngine`), and the host icon size helpers (`toolbar_icon_size()`, `apply_icon_size()`).
 - **`core/limits.py`:** Dimension and total pixel count validation (`MIN_WIDTH`, `MIN_HEIGHT`, `MAX_WIDTH`, `MAX_HEIGHT`, `MAX_PIXELS`).
 - **`core/overlay.py`:** `OverlayConfig`, viewport widget resolution, aspect-ratio frame rectangle calculation (`fit`, `fill`, `scale`), `QPainter` rendering (`CompositionMode_SourceOver`), and `ViewportOverlayController`.
 - **`core/panel.py`:** `FrameOverlayPanel` side dock UI with collapsible sections (**Aspect Ratio & Overlay**, **Saved Scenes**, **Cropped Export**, and **Log**), progress bar, state persistence, and header menu actions.
@@ -68,7 +65,7 @@ igz_frame_overlay/
 - **`tools/toggle_overlay.py`:** Toggles the viewport overlay visibility from the toolbar/command system.
 - **`tools/export_frame.py`:** Validates dimensions, prompts for the output file path, suppresses the frame overlay and temporarily hides visible child widget overlays (along with active periodic timers on those widgets) during viewport capture, crops to the frame rectangle, optionally scales to target dimensions, and saves the image.
 - **`i18n/*.json`:** Translation dictionaries keyed by English source strings.
-- **`icons/*.svg`:** Standard and `_light` SVG icons for the panel, overlay toggle, and crop export actions.
+- **`icons/*.svg`:** One theme-aware SVG per action (panel, overlay toggle, crop export), using `currentColor` for lines and `__ACCENT__` for the filled shapes (each icon keeps its own `fill-opacity`); both colours are replaced at paint time from `views.theme`.
 
 ## Installation & Setup
 
@@ -115,7 +112,7 @@ igz_frame_overlay/
 
 ### Persisted Settings (`QSettings`)
 
-- **Toolbar state:** `plugins/igz_frame_overlay/toolbar_pos` and `plugins/igz_frame_overlay/toolbar_visible`.
+- **Toolbar state:** `plugins/igz_frame_overlay/toolbar_pos`, `plugins/igz_frame_overlay/toolbar_visible` and `plugins/igz_frame_overlay/toolbar_placed`. On load the plugin clears the saved area, re-adds the toolbar to the top and repacks it, because IngeTrazo sometimes re-lays toolbars outside the window rectangle; position and visibility changes made during the session are still saved.
 - **Panel state:** Stored under `plugins/igz_frame_overlay/panel/*` (dimensions, fit mode, scale, mask, toggles, border color, export resize option, and section expand/collapse states).
 - **Saved scenes:** Stored per model/document via `app.document_data` / `app.set_document_data` when supported, and/or under `plugins/igz_frame_overlay/saved_scenes_by_model/<model_key>`.
 - **Last export directory:** Stored under `plugins/igz_frame_overlay/last_export_dir`.
